@@ -1,0 +1,15 @@
+{
+  "name": "pageforks",
+  "version": "0.1.0",
+  "description": "Ask any AI for a story where you choose what happens, folded into a pocket book from one sheet of paper.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "pageforks": "bin/pageforks.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "pageforks.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/story.test.mjs test/fold.test.mjs test/book.test.mjs test/tools.test.mjs"
+  }
+}

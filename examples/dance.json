@@ -1,0 +1,15 @@
+{
+  "title": "A Small Question",
+  "by": "For you, from me",
+  "color": "violet",
+  "cover": {"place":"room","stamps":[{"stamp":"bear","at":"left","size":"big","mood":"love"},{"stamp":"rabbit","at":"right","size":"big","mood":"happy"}]},
+  "scenes": [
+    {"id":"start","text":"It is raining. You are on the sofa. I stand in the door with a cup of tea and a small question.","picture":{"place":"room","stamps":[{"stamp":"bear","at":"left","size":"big","mood":"happy"},{"stamp":"tea","at":"middle","size":"small"},{"stamp":"rabbit","at":"right","size":"medium","mood":"surprised"}]},"choices":[{"text":"\"Is that tea for me?\"","to":"tea"},{"text":"\"What question?\"","to":"question"}]},
+    {"id":"tea","text":"It is. It has been for you every single morning. I only say that I made too much.","picture":{"place":"kitchen","stamps":[{"stamp":"tea","at":"middle","size":"medium","mood":"love"},{"stamp":"bear","at":"left","size":"medium","mood":"sly"},{"stamp":"rabbit","at":"right","mood":"love"}]},"choices":[{"text":"\"I know.\"","to":"knew"},{"text":"\"And the question?\"","to":"question"}]},
+    {"id":"question","text":"\"Will you dance with me? Here, now, in our socks. There is no music, and I have two left feet.\"","picture":{"place":"room","stamps":[{"stamp":"bear","at":"left","size":"big","mood":"scared"},{"stamp":"sock","at":"middle","size":"small"},{"stamp":"rabbit","at":"right","size":"medium","mood":"surprised"}]},"choices":[{"text":"Dance","to":"dance"},{"text":"\"Can we dance sitting down?\"","to":"sofa"}]},
+    {"id":"knew","text":"Of course you knew. It is my favourite thing about you, after all the other ones.","picture":{"place":"night","stamps":[{"stamp":"bear","at":"left","size":"big","mood":"love"},{"stamp":"rabbit","at":"right","size":"big","mood":"love"},{"stamp":"heart","at":"sky"}]},"ending":"You Always Knew"},
+    {"id":"dance","text":"We step on each other's toes eleven times. It is the best song I never heard.","picture":{"place":"stage","stamps":[{"stamp":"bear","at":"left","size":"big","mood":"love"},{"stamp":"rabbit","at":"right","size":"big","mood":"happy"},{"stamp":"star","at":"sky","mood":"happy"}]},"ending":"Four Left Feet"},
+    {"id":"sofa","text":"We sway a little. The tea goes cold. Neither of us moves to save it.","picture":{"place":"bedroom","stamps":[{"stamp":"bear","at":"middle","size":"big","mood":"asleep"},{"stamp":"rabbit","at":"right","size":"big","mood":"asleep"},{"stamp":"tea","at":"left","size":"small"}]},"ending":"Cold Tea, Warm Sofa"}
+  ],
+  "back": "There is no wrong answer in this book. I checked."
+}

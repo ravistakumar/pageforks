@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pageforks: pocket books where you choose what happens</title>
+<meta name="description" content="Ask any AI for a story where you choose what happens. Print it, and fold it into a pocket book. Free.">
+<meta property="og:title" content="A pocket book where you choose what happens">
+<meta property="og:description" content="Read it, watch it unfold into one sheet of paper, then print your own. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23214d42'/%3E%3Cpath d='M16 28V17M16 17 8 9M16 17l8-8' stroke='%23fff6e2' stroke-width='3.500' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='8' cy='7' r='4' fill='%23f0704a'/%3E%3Ccircle cx='24' cy='7' r='4' fill='%23eab22f'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="board">
+  <header><h1 aria-label="pageforks"></h1><p>You choose what happens. Print one sheet, make one cut, fold a real book.</p><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></header>
+  <div id="desk"><div id="space" role="group" aria-label="A small paper book"></div><p id="lead" class="chalk" aria-hidden="true"></p></div>
+  <aside id="found"><h2 aria-live="polite"></h2><svg id="map" role="group" aria-label="Map of the story"></svg></aside>
+  <div id="bar"><button id="again">Read it again</button><button id="undo">Go back</button><button id="unfold">Unfold the book</button><button id="now">Print this book</button><label id="slide"><span>Book</span><input type="range" min="0" max="1000" value="0" aria-label="From book to flat sheet"><span>Sheet</span></label></div>
+  <nav id="shelf" aria-label="Example books"></nav>
+</main>
+<div id="reader" class="quiet" aria-live="polite"></div>
+<section id="make" aria-label="Make your own">
+  <div class="leaf">
+    <h2 data-n="1">Tell your AI what it is about</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this book">
+      <label><input type="radio" name="mode" value="new" checked><span>A new story</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="3" maxlength="600" aria-label="Your idea"></textarea>
+    <div class="switch" id="long" role="radiogroup" aria-label="Length">
+      <label><input type="radio" name="long" value="small" checked><span>1 sheet, 6 pages</span></label>
+      <label><input type="radio" name="long" value="big"><span>2 sheets, 14 pages</span></label>
+    </div>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </div>
+  <div class="leaf">
+    <h2 data-n="2">Bring back the answer</h2>
+    <textarea id="answer" rows="5" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <p class="hint" id="promise">pageforks walks every path of the story and checks that nobody gets stuck.</p>
+    <div id="trouble" role="alert" hidden><h3></h3><p id="normal">This happens, and your AI can fix it. Copy this into the same chat and bring back the new answer.</p><button id="fix">Copy a fix request for my AI</button><details><summary>What is wrong</summary><ul></ul><svg id="sick" aria-hidden="true"></svg></details></div>
+  </div>
+  <div class="leaf">
+    <h2 data-n="3">Print it, fold it, read it</h2>
+    <div class="switch" role="radiogroup" aria-label="Paper size">
+      <label><input type="radio" name="paper" value="a4"><span>A4 paper</span></label>
+      <label><input type="radio" name="paper" value="letter"><span>Letter paper</span></label>
+    </div>
+    <label class="tick"><input type="checkbox" id="how" checked> Add a page that shows how to fold</label>
+    <p id="wait" hidden>Your new story is not ready yet. This is still the book above:</p><button id="print" class="main">Print the book</button>
+    <button id="share">Copy the link</button>
+    <details><summary>Every way through this book</summary><div id="facts"></div></details>
+  </div>
+</section>
+<div id="paper" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

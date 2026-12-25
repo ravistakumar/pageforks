@@ -1,0 +1,15 @@
+{
+  "title": "The Last Biscuit",
+  "by": "For small mice with big plans",
+  "color": "tomato",
+  "cover": {"place":"kitchen","stamps":[{"stamp":"cat","at":"middle","size":"big","mood":"asleep"},{"stamp":"biscuit","on":"cat"},{"stamp":"mouse","at":"left","size":"small","mood":"love"}]},
+  "scenes": [
+    {"id":"start","text":"It is midnight. One biscuit is left. The cat is asleep under it. You are a very small mouse with a very big plan.","picture":{"place":"kitchen","stamps":[{"stamp":"cat","at":"right","size":"big","mood":"asleep","flip":true},{"stamp":"biscuit","on":"cat"},{"stamp":"mouse","at":"left","size":"small","mood":"sly"}]},"choices":[{"text":"Tickle the cat's nose","to":"tickle"},{"text":"Ask politely","to":"ask"}]},
+    {"id":"tickle","text":"The cat sneezes. The biscuit flies up. So do you. Below you are an open window and a bowl of soup.","picture":{"place":"kitchen","stamps":[{"stamp":"mouse","at":"sky","mood":"surprised","size":"medium"},{"stamp":"biscuit","at":"sky right"},{"stamp":"soup","at":"left"},{"stamp":"cat","at":"right","mood":"angry","size":"medium"}]},"choices":[{"text":"Aim for the window","to":"moon"},{"text":"Aim for the soup","to":"soup"}]},
+    {"id":"ask","text":"The cat opens one eye. \"Nobody has ever asked before,\" she says. \"They just scream.\"","picture":{"place":"kitchen","stamps":[{"stamp":"cat","at":"right","size":"big","mood":"surprised"},{"stamp":"mouse","at":"left","size":"small","mood":"happy","says":"May I?"}]},"choices":[{"text":"Scream, to be polite","to":"tickle"},{"text":"Offer to share it","to":"share"}]},
+    {"id":"moon","text":"You land on the roof, with the biscuit. The moon is full. Soon, so are you.","picture":{"place":"night","stamps":[{"stamp":"house","at":"middle","size":"medium"},{"stamp":"mouse","on":"house","mood":"love"},{"stamp":"biscuit","at":"right","size":"small"}]},"ending":"The Rooftop Picnic"},
+    {"id":"soup","text":"It is tomato. You float on your back and the biscuit goes soft in just the right way. It is the best bath of your life.","picture":{"place":"kitchen","stamps":[{"stamp":"soup","at":"middle","size":"big"},{"stamp":"mouse","on":"soup","mood":"asleep"}]},"ending":"The Soup Bath"},
+    {"id":"share","text":"Half for you, half for her. The crumbs go to the dog, who was awake the whole time and is so proud of you both.","picture":{"place":"kitchen","stamps":[{"stamp":"mouse","at":"left","size":"small","mood":"love"},{"stamp":"cat","at":"middle","mood":"happy"},{"stamp":"dog","at":"right","mood":"love"}]},"ending":"Two Halves and a Dog"}
+  ],
+  "back": "One biscuit. One cat. One mouse who has thought about this a lot."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "You Are Invited",
+  "by": "Ida turns 7",
+  "color": "rose",
+  "cover": {"place":"stage","stamps":[{"stamp":"cake","at":"middle","size":"big","mood":"happy"},{"stamp":"balloon","at":"left"},{"stamp":"balloon","at":"right","shade":"pale"}]},
+  "scenes": [
+    {"id":"start","text":"Dear you! On Saturday at 3 there is a party at 12... A dragon ate the rest of this invitation. You will have to find out.","picture":{"place":"room","stamps":[{"stamp":"letter","at":"left","size":"medium","mood":"sad"},{"stamp":"dragon","at":"right","size":"big","mood":"sly","says":"Yum."}]},"choices":[{"text":"Ask the dragon","to":"dragon"},{"text":"Look for the cake","to":"cake"}]},
+    {"id":"dragon","text":"\"Sorry,\" says the dragon. \"It smelled of icing. It said 12 Elm Road. I am invited too. I am bringing my teeth.\"","picture":{"place":"town","stamps":[{"stamp":"dragon","at":"middle","size":"big","mood":"happy"},{"stamp":"gift","at":"left","size":"small"}]},"choices":[{"text":"Go together","to":"ride"},{"text":"Find a present first","to":"gift"}]},
+    {"id":"cake","text":"The cake is hiding under the table. It has seven candles, and it knows what happens to cakes.","picture":{"place":"kitchen","stamps":[{"stamp":"cake","at":"middle","size":"big","mood":"scared"}]},"choices":[{"text":"Promise that you will only look","to":"look"},{"text":"Say that a dragon is coming","to":"dragon"}]},
+    {"id":"ride","text":"You are the only guest who comes by dragon. Saturday at 3, 12 Elm Road. Please wear something fireproof.","picture":{"place":"town","stamps":[{"stamp":"dragon","at":"middle","size":"big","mood":"love"},{"stamp":"kid","on":"dragon","mood":"love"}]},"ending":"The Best Arrival"},
+    {"id":"gift","text":"It is a box with a box in it with a button in it. Ida loves it. Saturday at 3, 12 Elm Road. You need no other present.","picture":{"place":"room","stamps":[{"stamp":"gift","at":"middle","size":"big","mood":"happy"},{"stamp":"friend","at":"right","mood":"love"}]},"ending":"The Box in the Box"},
+    {"id":"look","text":"You both know that is not true, and the cake forgives you. Saturday at 3, 12 Elm Road. Bring a fork.","picture":{"place":"kitchen","stamps":[{"stamp":"cake","at":"middle","size":"big","mood":"love"},{"stamp":"kid","at":"left","mood":"sly"}]},"ending":"The Kind Cake"}
+  ],
+  "back": "Saturday at 3. 12 Elm Road. Tell Ida's dad if you can come."
+}
