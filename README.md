@@ -1,6 +1,6 @@
 # pageforks
 
-**Ask any AI for a story where you choose what happens, folded into a pocket book from one sheet of paper.**
+**Star in a story where you choose what happens, or ask any AI for one. It folds into a pocket book from one sheet of paper.**
 
 **[Open pageforks](https://ravistakumar.github.io/pageforks/)** on your phone or computer. Nothing to install, no account.
 
@@ -15,13 +15,13 @@ For your child, with their own hamster as the hero. For a class. For a party inv
 ## Make one
 
 1. [Open pageforks](https://ravistakumar.github.io/pageforks/).
-2. Press **Make your own**. Say what the story is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Read your book on screen, and try to find every ending.
+2. Press **Put me in a book**, type a name and pick a hero, a problem and a friend. No AI needed.
+3. Or press **Ask my AI**, say what the story is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Read your book on screen, and try to find every ending.
 4. Press **Print this book**, on one side of the paper only. Make one cut, and fold it.
 
 The whole app is one file, so you can also keep it: open [`pageforks.html`](pageforks.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
-pageforks itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+pageforks itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish, your last 12 books and the endings you found are kept in your own browser, and one button forgets them.
 
 ![A small paper book. Someone picks "Tickle the cat's nose", the pages turn to page 7, then to an ending. Then the book unfolds into one flat sheet](docs/demo.gif)
 
