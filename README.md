@@ -4,9 +4,9 @@
 
 **[Open pageforks](https://ravistakumar.github.io/pageforks/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into pageforks, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a small book with choices opens, and unfolds into one sheet of paper. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A small paper book unfolds into one sheet. Someone types the name Olivia, picks a dragon, a runaway cake and a snail, and one sheet folds into the book. Then they ask their AI for a party invitation, copy its answer and paste it back, choose what happens, and the book unfolds into one sheet. At the end, the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>28 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/party.json).</sub>
+<sub>42 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/party.json).</sub>
 
 Your AI writes the story and picks the pictures. pageforks walks every path to check that nobody gets stuck, mixes up the pages so that no choice leads to the page right next to it, numbers them, and prints it all so that one cut and a few folds make a real book.
 
@@ -16,14 +16,13 @@ For your child, with their own hamster as the hero. For a class. For a party inv
 
 1. [Open pageforks](https://ravistakumar.github.io/pageforks/).
 2. Press **Put me in a book**, type a name and pick a hero, a problem and a friend. No AI needed.
-3. Or press **Ask my AI**, say what the story is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Read your book on screen, and try to find every ending.
-4. Press **Print this book**, on one side of the paper only. Make one cut, and fold it.
+3. Or press **Ask my AI**, say what the story is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it.
+4. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Read your book on screen, and try to find every ending.
+5. Press **Print this book**, on one side of the paper only. Make one cut, and fold it.
 
 The whole app is one file, so you can also keep it: open [`pageforks.html`](pageforks.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 pageforks itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish, your last 12 books and the endings you found are kept in your own browser, and one button forgets them.
-
-![A small paper book. Someone picks "Tickle the cat's nose", the pages turn to page 7, then to an ending. Then the book unfolds into one flat sheet](docs/demo.gif)
 
 ## How it works
 
