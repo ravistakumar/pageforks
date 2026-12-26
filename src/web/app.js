@@ -13,7 +13,7 @@ import { pickVoice, spoken, languageOf } from "../core/aloud.js";
 import { buildRig, moments, folding } from "./rig.js";
 import { drawMap } from "./map.js";
 import { wake, mute, isMuted, flip, crease, pencil, theEnd } from "./sound.js";
-import { send, shelfOf, trip } from "./trip.js";
+import { send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, online = location.protocol.startsWith("http"), phone = () => innerWidth <= 760;
@@ -115,10 +115,10 @@ function open(input, { key = null, shared = false, reveal = false } = {}) {
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our cat Biscuit gets a job at the bank. For Sam, who is 6", change: "Set it at sea, and give the cat a rival" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; $("long").hidden = mode() === "change"; })); $("wish").placeholder = hints.new;
 const request = () => { const w = $("wish").value.trim(), big = document.querySelector("[name=long]:checked").value === "big"; return mode() === "change" && current ? changePrompt(w, current) : chatPrompt(`${w || "Surprise me with something funny and warm."}\nLENGTH: ${big ? "the big book, 13 or 14 scenes" : "the small book, 6 scenes"}.`); };
-const travel = trip({ shelf: own, say: toast, request, answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ shelf: own, say: toast, request, answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? current));
 let typing;
-function readAnswer() { if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; touched = true; if (arrival($("answer").value)) travel.home(); }
+function readAnswer() { if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; touched = true; if (arrival($("answer").value)) travel.home(!problems.length); }
 // Your own book: kept on the shelf, then it folds itself up from the printed sheet.
 function arrival(recipe) { if (!open(recipe, { key: "mine0", reveal: true })) return false; history.replaceState(null, "", location.pathname + location.search); own.keep(lean(current)); chips(); $("shelf").scrollLeft = 0; $("toast").classList.remove("on"); scrollTo({ top: 0 }); return true; }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });

@@ -61,7 +61,7 @@ textarea { font: inherit; color: var(--k); width: 100%; border: 2px solid #1d1a2
 #trouble { margin-top: 12px; padding: 14px 16px; border: 2px solid #a63a17; border-radius: 4px; background: #fff; font-size: 15.5px; } #trouble h3 { font-size: 18px; margin-bottom: 8px; } #fix { background: #a63a17; border-color: #a63a17; color: #fff; width: 100%; } #trouble p { margin-bottom: 10px; } #wait { margin-top: 10px; color: #a63a17; font-weight: 700; font-size: 15.5px; } #trouble ul { padding-left: 18px; margin-top: 10px; overflow-wrap: anywhere; } #sick { display: block; width: 100%; max-height: 300px; margin-top: 12px; } #sick .way { --k: #1d1a2288; } #sick .spot { --k: #1d1a22; --l: #fff; --w: #1d1a22; } #sick .bad { --k: #a63a17; --l: #ffd9cc; --w: #a63a17; }
 details { margin-top: 14px; font-size: 15.5px; } summary { cursor: pointer; font-weight: 700; } #facts p, #facts li { margin-top: 7px; } #facts ul { padding-left: 18px; } #facts .paths { max-height: 190px; overflow: auto; font-variant-numeric: tabular-nums; }
 #toast { position: fixed; left: 50%; bottom: 26px; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); background: var(--k); color: #fff; padding: 12px 20px; border-radius: 4px; font-weight: 700; transition: transform .25s, opacity .25s; max-width: calc(100vw - 32px); z-index: 9; } #toast.on { opacity: 1; transform: translate(-50%, 0); }
-#back { position: fixed; z-index: 8; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; background: var(--w); padding: 9px 9px 9px 18px; border-radius: 4px; box-shadow: 0 8px 30px #0b211bb0, 0 0 0 2px var(--k); } #back p { line-height: 1.3; } #back button { flex: none; background: var(--go); border-color: var(--go); min-height: 50px; } #back #later { background: none; border: 0; width: 46px; padding: 0; }
+#welcome { position: fixed; z-index: 8; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; background: var(--w); padding: 9px 9px 9px 18px; border-radius: 4px; box-shadow: 0 8px 30px #0b211bb0, 0 0 0 2px var(--k); } #welcome p { line-height: 1.3; } #welcome button { flex: none; background: var(--go); border-color: var(--go); min-height: 50px; } #welcome #later { background: none; border: 0; width: 46px; padding: 0; }
 .away #toast { bottom: 100px; } .away #board { height: max(600px, min(100svh - 100px, 940px)); } body.away { padding-bottom: 96px; }
 #maker { border: 0; padding: 0; margin: auto; width: min(960px, 94vw); max-width: none; max-height: min(820px, 94svh); background: var(--w); color: var(--k); border-radius: 6px; overflow: hidden; } #maker::backdrop { background: #0b211bd9; } #maker form { display: grid; grid-template: minmax(0, 1fr) auto / 320px minmax(0, 1fr); max-height: min(820px, 94svh); }
 #first { grid-area: 1 / 1 / 3 / 2; background: var(--board); display: grid; place-items: center; padding: 26px; } #cover { width: 100%; background: var(--w); transform: rotate(-2deg); box-shadow: 0 14px 34px #0b211bb0; } #cover svg { display: block; width: 100%; }
@@ -74,7 +74,7 @@ details { margin-top: 14px; font-size: 15.5px; } summary { cursor: pointer; font
 @media (max-width: 1000px) { #make { grid-template-columns: 1fr; max-width: 620px; } .leaf:nth-child(n) { transform: none; } .leaf { border-bottom: 2px dashed #1d1a2240; } }
 @media (max-width: 760px) {
   #board { height: auto; grid-template: auto min(114vw, 520px) auto auto auto / minmax(0, 1fr); overflow: hidden; } #board header { flex-wrap: wrap; gap: 9px 10px; padding: 12px 14px 0; } h1 { font-size: 29px; flex: 1; } #board header p { order: 5; flex: 0 0 100%; font-size: 15px; line-height: 1.25; text-align: center; } #aloud { padding: 6px 11px; font-size: 16px; } #star { order: 3; flex: 1; min-height: 52px; } #ai { order: 4; padding: 6px 13px; font-size: 16px; min-height: 52px; }
-  .away #board { height: auto; } #back { left: 10px; right: 10px; bottom: 10px; width: auto; transform: none; } #back p { flex: 1; font-size: 16px; }
+  .away #board { height: auto; } #welcome { left: 10px; right: 10px; bottom: 10px; width: auto; transform: none; } #welcome p { flex: 1; font-size: 16px; }
   .peek { place-items: normal !important; } .peek span { position: absolute; top: 50%; width: 250px; transform: translate(-50%, -50%) rotate(-90deg); } .odd .peek span { left: calc(var(--strip) / 2); } .even .peek span { left: calc(100% - var(--strip) / 2); }
   #maker { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; } #maker form { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100%; max-height: none; } #first { display: none; } #picks { grid-area: 1 / 1; padding: 16px 14px; } #go { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); } .two { grid-template-columns: repeat(2, 1fr); } .three { grid-template-columns: repeat(3, 1fr); } .tiles { gap: 6px; } .tiles span { min-height: 80px; padding: 7px 3px 6px; } .tiles svg { height: 40px; } fieldset { margin-top: 15px; } .q { font-size: 18px; margin-bottom: 7px; }
   #desk { grid-area: 2 / 1; } #bar { grid-area: 3 / 1; flex-wrap: wrap; gap: 8px; padding: 10px 12px; min-height: 66px; } #bar button { padding: 8px 11px; font-size: 16px; } #bar .long { display: none; } #toast { width: max-content; } #found { grid-area: 5 / 1; padding: 22px 18px 6px; } #found h2 { font-size: 21px; } #map { flex: none; height: auto; max-height: 520px; }
@@ -85,6 +85,8 @@ details { margin-top: 14px; font-size: 15.5px; } summary { cursor: pointer; font
   html, body { background: #fff; overflow: visible; } body > :not(#paper) { display: none !important; } #paper { display: block; --w: #fff; }
   #paper div { position: relative; height: 100vh; overflow: hidden; break-after: page; break-inside: avoid; } #paper div:last-child { break-after: auto; } #paper svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+/* the trip to a chatbot: the copied line, and nothing on top of a new creation or an error */
+.ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } .landed #toast { visibility: hidden; } body:has(#trouble:not([hidden])) #welcome { display: none; } @media print { #welcome { display: none !important; } }
 </style>
 </head>
 <body>
@@ -108,7 +110,7 @@ details { margin-top: 14px; font-size: 15.5px; } summary { cursor: pointer; font
       <label><input type="radio" name="long" value="small" checked><span>1 sheet, 6 pages</span></label>
       <label><input type="radio" name="long" value="big"><span>2 sheets, 14 pages</span></label>
     </div>
-    <p class="hint">One tap copies your request and opens the chat, ready to paste.</p>
+    <p class="hint ask">One tap copies your request and opens the chat, ready to paste.</p>
     <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
     <button id="copy" class="plain">Use another AI: just copy it</button>
   </div>
@@ -147,7 +149,7 @@ details { margin-top: 14px; font-size: 15.5px; } summary { cursor: pointer; font
     <div id="go"><button type="submit">Fold my book</button></div>
   </form>
 </dialog>
-<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste it</button><button id="later" aria-label="Not now">✕</button></div>
+<div id="welcome" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="paper" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <script type="module">// src/core/font.js
@@ -1170,8 +1172,10 @@ function shelfOf(app) {
     list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
     clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
     get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
-    // The start of the last request, so that it is never mistaken for the answer, even after a refresh.
-    get sent() { const t = get(`${app}:sent`, ""); return typeof t === "string" ? t : ""; }, set sent(t) { set(`${app}:sent`, flat(t).slice(0, 60) || null); },
+    // How the last request starts and how long it is, so that it is never mistaken for the answer, even after a refresh.
+    // A copy of the whole chat starts the same way but is longer, and that one may hold the answer.
+    set sent(t) { set(`${app}:sent`, { start: flat(t).slice(0, 60), size: flat(t).length }); },
+    isSent(t) { const s = get(`${app}:sent`, null), f = flat(t); return !!s?.start && typeof s.start === "string" && f.startsWith(s.start) && f.length < s.size + 40; },
     // A trip is forgotten after an hour, so an old one never greets a new visit.
     get away() { return Date.now() - Number(get(`${app}:away`, 0)) < 36e5; }, set away(on) { set(`${app}:away`, on ? Date.now() : null); },
   };
@@ -1184,33 +1188,47 @@ function copyNow(text) {
   if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
 }
 
-function trip({ shelf, request, answer, say }) {
-  let sent = ""; const own = (t) => { const s = sent || shelf.sent; return !!s && flat(t).startsWith(s) && (say("That's your request, not the answer. Send it to your AI, then copy what it says."), true); }, canPaste = !!navigator.clipboard?.readText, bar = $("back");
-  const wait = (on) => { shelf.away = on; document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
-  const leave = async (text) => { shelf.sent = text; sent = flat(text).slice(0, 60); const ok = await copyNow(text); if (ok) wait(true); say(ok ? "Copied. Paste it into the chat and send it." : "Your browser didn't allow copying."); };
+function chatTrip({ shelf, request, answer, say }) {
+  let later; const canPaste = !!navigator.clipboard?.readText, bar = $("welcome");
+  const ask = document.querySelector(".ask"), usually = ask.textContent;
+  const wait = (on) => { shelf.away = on; if (!on) { ask.textContent = usually; ask.classList.remove("told"); } document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
+  // While the bar is up on a phone, messages go inside it, so that nothing covers the page.
+  const line = bar.querySelector("p"), usual = line.innerHTML, tell = (message) => { if (bar.hidden || innerWidth > 820) { say(message); return; } line.textContent = message; clearTimeout(later); later = setTimeout(() => { line.innerHTML = usual; }, 6000); };
+  const tidy = () => { $("forget").hidden = !shelf.wish && !shelf.list().length; }; const list = $("trouble").querySelector(":scope > ul"); if (list) $("fix").before(list);
+  const own = (text) => shelf.isSent(text) && (tell("That's your request, not the answer. Send it to your AI, then copy what it says."), true);
+  const leave = async (text) => {
+    const ok = await copyNow(text); if (!ok) { say("Your browser didn't allow copying."); return; }
+    wait(true); shelf.sent = text; ask.textContent = "Copied! Paste it into the chat and send it."; ask.classList.add("told");
+    if (!$("trouble").hidden) { $("trouble").hidden = true; ask.scrollIntoView({ block: "center" }); }
+  };
   document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(request())));
   $("copy").onclick = () => leave(request());
-  $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; });
+  $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; tidy(); }); tidy();
   const byHand = (why) => { say(why); $("answer").scrollIntoView({ block: "center" }); $("answer").focus({ preventScroll: true }); };
   for (const b of document.querySelectorAll("[data-paste]")) b.onclick = async () => {
     if (!canPaste) { byHand("Hold your finger in the box, then choose Paste."); return; }
     let text; try { text = await navigator.clipboard.readText(); } catch { byHand("Paste it into this box."); return; }
-    if (!text.trim()) { say("Nothing is copied yet. Copy your AI's answer first."); return; }
+    if (!text.trim()) { tell("Nothing is copied yet. Copy your AI's answer first."); return; }
     if (own(text)) return;
     answer(text);
   };
   $("later").onclick = () => wait(false);
   if (shelf.away) wait(true);
-  return { home: () => wait(false), leave, own };
+  // When an answer lands, the scene speaks for itself: no message covers it.
+  return { home: (landed) => { wait(false); if (landed) { document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 5000); } }, leave, own };
 }
+
+// True where a tap can open the phone's own share menu.
+const phone = () => !!navigator.share && matchMedia("(pointer: coarse)").matches;
+for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.textContent)) b.textContent = "Share";
 
 // The phone's own share menu where there is one, and a copied link everywhere else.
 async function send({ title, url, text, copied, say }) {
-  if (url && navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
   say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
 }
 
-return { shelfOf, copyNow, trip, send };
+return { shelfOf, copyNow, chatTrip, send };
 })();
 // src/web/examples.js
 const m18 = await (async () => {
@@ -1240,7 +1258,7 @@ const { pickVoice, spoken, languageOf } = m13;
 const { buildRig, moments, folding } = m14;
 const { drawMap } = m15;
 const { wake, mute, isMuted, flip, crease, pencil, theEnd } = m16;
-const { send, shelfOf, trip } = m17;
+const { send, shelfOf, chatTrip } = m17;
 const { EXAMPLES } = m18;
 
 const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, online = location.protocol.startsWith("http"), phone = () => innerWidth <= 760;
@@ -1342,10 +1360,10 @@ function open(input, { key = null, shared = false, reveal = false } = {}) {
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our cat Biscuit gets a job at the bank. For Sam, who is 6", change: "Set it at sea, and give the cat a rival" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; $("long").hidden = mode() === "change"; })); $("wish").placeholder = hints.new;
 const request = () => { const w = $("wish").value.trim(), big = document.querySelector("[name=long]:checked").value === "big"; return mode() === "change" && current ? changePrompt(w, current) : chatPrompt(`${w || "Surprise me with something funny and warm."}\nLENGTH: ${big ? "the big book, 13 or 14 scenes" : "the small book, 6 scenes"}.`); };
-const travel = trip({ shelf: own, say: toast, request, answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ shelf: own, say: toast, request, answer: (t) => { $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? current));
 let typing;
-function readAnswer() { if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; touched = true; if (arrival($("answer").value)) travel.home(); }
+function readAnswer() { if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; touched = true; if (arrival($("answer").value)) travel.home(!problems.length); }
 // Your own book: kept on the shelf, then it folds itself up from the printed sheet.
 function arrival(recipe) { if (!open(recipe, { key: "mine0", reveal: true })) return false; history.replaceState(null, "", location.pathname + location.search); own.keep(lean(current)); chips(); $("shelf").scrollLeft = 0; $("toast").classList.remove("on"); scrollTo({ top: 0 }); return true; }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });

@@ -32,7 +32,7 @@
       <label><input type="radio" name="long" value="small" checked><span>1 sheet, 6 pages</span></label>
       <label><input type="radio" name="long" value="big"><span>2 sheets, 14 pages</span></label>
     </div>
-    <p class="hint">One tap copies your request and opens the chat, ready to paste.</p>
+    <p class="hint ask">One tap copies your request and opens the chat, ready to paste.</p>
     <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
     <button id="copy" class="plain">Use another AI: just copy it</button>
   </div>
@@ -71,7 +71,7 @@
     <div id="go"><button type="submit">Fold my book</button></div>
   </form>
 </dialog>
-<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste it</button><button id="later" aria-label="Not now">✕</button></div>
+<div id="welcome" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="paper" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <script type="module">/*SCRIPT*/</script>
