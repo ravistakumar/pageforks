@@ -4,7 +4,9 @@
 
 **[Open pageforks](https://ravistakumar.github.io/pageforks/)** on your phone or computer. Nothing to install, no account.
 
-![A small paper book. Someone picks "Tickle the cat's nose", the pages turn to page 7, then to an ending. Then the book unfolds into one flat sheet](docs/demo.gif)
+[![Someone types an idea into pageforks, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a small book with choices opens, and unfolds into one sheet of paper. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>28 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/party.json).</sub>
 
 Your AI writes the story and picks the pictures. pageforks walks every path to check that nobody gets stuck, mixes up the pages so that no choice leads to the page right next to it, numbers them, and prints it all so that one cut and a few folds make a real book.
 
@@ -13,15 +15,26 @@ For your child, with their own hamster as the hero. For a class. For a party inv
 ## Make one
 
 1. [Open pageforks](https://ravistakumar.github.io/pageforks/).
-2. Say what the story is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Press **Make your own**. Say what the story is about and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back. Read your book on screen, and try to find every ending.
-4. Print it on one side of the paper, make one cut, and fold it.
+4. Press **Print this book**, on one side of the paper only. Make one cut, and fold it.
 
 The whole app is one file, so you can also keep it: open [`pageforks.html`](pageforks.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 pageforks itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The open book on page 2, with two choices, next to a map of the story that shows 0 of 3 endings found](docs/page.png)
+![A small paper book. Someone picks "Tickle the cat's nose", the pages turn to page 7, then to an ending. Then the book unfolds into one flat sheet](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[pageforks<br/>walks every path of the story]
+    C -->|good| D[Print, cut once, fold a book]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Folding it
 
@@ -60,6 +73,9 @@ It writes the page and a picture of all pages, and exits with 0 when the story w
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI writes scenes and choices, never page numbers. This is a complete, very short book:
 
 ```json
@@ -77,6 +93,8 @@ The AI writes scenes and choices, never page numbers. This is a complete, very s
 ```
 
 There are more than 60 stamps for the pictures, from a dragon to a washing machine, and each can be happy, sly, scared or in love. The full format is in the [guide the AI reads](skills/pageforks/SKILL.md), and there are seven books to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
