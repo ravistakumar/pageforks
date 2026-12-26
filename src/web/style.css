@@ -76,3 +76,9 @@ details { margin-top: 14px; font-size: 15.5px; } summary { cursor: pointer; font
 }
 /* the trip to a chatbot: the copied line, and nothing on top of a new creation or an error */
 .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } .landed #toast { visibility: hidden; } body:has(#trouble:not([hidden])) #welcome { display: none; } @media print { #welcome { display: none !important; } }
+/* small phones: the words of the bar get a line of their own */
+@media (max-width: 374px) { #welcome { flex-wrap: wrap; } #welcome p { flex: 1 1 calc(100% - 70px); order: 1; } #welcome #later { order: 2; } #welcome [data-paste] { order: 3; flex: 1 1 100%; } }
+/* a phone on its side: scroll down the book, so that its words stay big enough to read and tap */
+@media (max-height: 540px) and (min-width: 761px) and (orientation: landscape) {
+  #board, .away #board { height: auto; grid-template: auto min(58vw, 540px) auto auto / minmax(0, 1fr) 190px; } #board header { padding: 10px 18px 0; gap: 10px; } #board header p { display: none; } h1 { font-size: 30px; flex: 1; } #board header button { white-space: nowrap; font-size: 16px; padding: 6px 13px; } #found { padding: 14px 16px 8px 0; } #found h2 { font-size: 20px; } #map { max-height: 330px; }
+}

@@ -10,6 +10,6 @@
   "files": ["bin", "src", "examples", "skills", "pageforks.html"],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/story.test.mjs test/fold.test.mjs test/book.test.mjs test/tools.test.mjs test/tale.test.mjs"
+    "test": "node --test test/story.test.mjs test/fold.test.mjs test/book.test.mjs test/tools.test.mjs test/tale.test.mjs test/chat.test.mjs"
   }
 }

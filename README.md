@@ -17,7 +17,7 @@ For your child, with their own hamster as the hero. For a class. For a party inv
 1. [Open pageforks](https://ravistakumar.github.io/pageforks/).
 2. Press **Put me in a book**, type a name and pick a hero, a problem and a friend. No AI needed.
 3. Or press **Ask my AI**, say what the story is about and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Read your book on screen, and try to find every ending.
-4. Press **Print the book**, on one side of the paper only. Make one cut, and fold it.
+4. Press **Print this book**, on one side of the paper only. Make one cut, and fold it.
 
 The whole app is one file, so you can also keep it: open [`pageforks.html`](pageforks.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
