@@ -13,16 +13,16 @@
 </head>
 <body>
 <main id="board">
-  <header><h1 aria-label="pageforks"></h1><p>You choose what happens. Print one sheet, make one cut, fold a real book.</p><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></header>
+  <header><h1 aria-label="pageforks"></h1><p>Choose what happens. Fold it from one sheet.</p><button id="aloud" aria-pressed="false" hidden>Read to me</button><button id="sound" aria-label="Turn the sound off"></button><button id="ai">Ask my AI</button><button id="star" aria-haspopup="dialog">Put me in a book</button></header>
   <div id="desk"><div id="space" role="group" aria-label="A small paper book"></div><p id="lead" class="chalk" aria-hidden="true"></p></div>
   <aside id="found"><h2 aria-live="polite"></h2><svg id="map" role="group" aria-label="Map of the story"></svg></aside>
-  <div id="bar"><button id="again">Read it again</button><button id="undo">Go back</button><button id="unfold">Unfold the book</button><button id="now">Print this book</button><label id="slide"><span>Book</span><input type="range" min="0" max="1000" value="0" aria-label="From book to flat sheet"><span>Sheet</span></label></div>
-  <nav id="shelf" aria-label="Example books"></nav>
+  <div id="bar"><button id="again">Read <span class="long">it </span>again</button><button id="undo">Go back</button><button id="unfold"></button><button id="now">Print<span class="long"> this book</span></button><label id="slide"><span>Book</span><input type="range" min="0" max="1000" value="0" aria-label="From book to flat sheet"><span>Sheet</span></label></div>
+  <nav id="shelf" aria-label="Books"></nav>
 </main>
 <div id="reader" class="quiet" aria-live="polite"></div>
 <section id="make" aria-label="Make your own">
   <div class="leaf">
-    <h2 data-n="1">Tell your AI what it is about</h2>
+    <h2 data-n="1">Ask your AI for any story</h2>
     <div class="switch" role="radiogroup" aria-label="Start new or change this book">
       <label><input type="radio" name="mode" value="new" checked><span>A new story</span></label>
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
@@ -32,14 +32,16 @@
       <label><input type="radio" name="long" value="small" checked><span>1 sheet, 6 pages</span></label>
       <label><input type="radio" name="long" value="big"><span>2 sheets, 14 pages</span></label>
     </div>
-    <button id="copy" class="main">Copy it for my AI</button>
-    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="hint">One tap copies your request and opens the chat, ready to paste.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
   </div>
   <div class="leaf">
     <h2 data-n="2">Bring back the answer</h2>
-    <textarea id="answer" rows="5" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" class="main" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="4" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <p class="hint" id="promise">pageforks walks every path of the story and checks that nobody gets stuck.</p>
-    <div id="trouble" role="alert" hidden><h3></h3><p id="normal">This happens, and your AI can fix it. Copy this into the same chat and bring back the new answer.</p><button id="fix">Copy a fix request for my AI</button><details><summary>What is wrong</summary><ul></ul><svg id="sick" aria-hidden="true"></svg></details></div>
+    <div id="trouble" role="alert" hidden><h3></h3><p id="normal"></p><button id="fix">Copy a fix request for my AI</button><details><summary>What is wrong</summary><ul></ul><svg id="sick" aria-hidden="true"></svg></details></div>
   </div>
   <div class="leaf">
     <h2 data-n="3">Print it, fold it, read it</h2>
@@ -49,10 +51,27 @@
     </div>
     <label class="tick"><input type="checkbox" id="how" checked> Add a page that shows how to fold</label>
     <p id="wait" hidden>Your new story is not ready yet. This is still the book above:</p><button id="print" class="main">Print the book</button>
-    <button id="share">Copy the link</button>
+    <button id="share">Share this book</button>
+    <button id="forget" class="plain" hidden>Forget my books on this device</button>
     <details><summary>Every way through this book</summary><div id="facts"></div></details>
   </div>
 </section>
+<dialog id="maker" aria-labelledby="maker-title">
+  <form method="dialog" novalidate>
+    <div id="first"><h2 id="maker-title" class="quiet">Put me in a book</h2><div id="cover" aria-hidden="true"></div></div>
+    <div id="picks">
+      <button type="button" id="close" aria-label="Close">✕</button>
+      <p class="q"><label for="who">What's your name?</label></p>
+      <input id="who" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type it here" aria-describedby="oops">
+      <p id="oops" role="alert"></p>
+      <fieldset><legend class="q">In the story, you are</legend><div class="tiles four" id="pick-hero"></div></fieldset>
+      <fieldset><legend class="q">What goes wrong?</legend><div class="tiles two" id="pick-problem"></div></fieldset>
+      <fieldset><legend class="q">Who comes along?</legend><div class="tiles three" id="pick-friend"></div></fieldset>
+    </div>
+    <div id="go"><button type="submit">Fold my book</button></div>
+  </form>
+</dialog>
+<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste it</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="paper" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <script type="module">/*SCRIPT*/</script>

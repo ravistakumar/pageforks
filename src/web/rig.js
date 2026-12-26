@@ -8,10 +8,13 @@ const el = (tag, cls, more = {}) => Object.assign(document.createElement(tag), {
 // u is how far the book is unfolded: 0 a closed book, 1 flat sheets. These are the moments in between.
 export function moments(sheets) { const s = sheets > 1 ? 0.18 : 0; return { apart: [0, s], plus: [s, s + (1 - s) * 0.36], strip: [s + (1 - s) * 0.36, s + (1 - s) * 0.68], flat: [s + (1 - s) * 0.68, 1] }; }
 
+// The same moments, told while the book is being folded instead of opened.
+export function folding(u, sheets) { const m = moments(sheets); return u > m.flat[1] - 0.02 ? `${sheets > 1 ? "Two sheets" : "One sheet"} of paper, one cut${sheets > 1 ? " in each" : ""}.` : u > m.flat[0] ? "Fold the back half down." : u > m.strip[0] ? "Push the ends together, and the cut opens." : u > m.plus[0] ? "Swing the pages round the cover." : sheets > 1 && u > 0.02 ? "Slip one small book into the other." : ""; }
+
 export function buildRig(space, book, paper, onChoice, onPeek) {
   space.replaceChildren(); const { sheets, total } = book, leaves = total / 2, spot = placeOnPanel(1, paper), ratio = spot.h / spot.w, shadow = el("div", "shadow"), cuts = Array.from({ length: sheets }, () => el("div", "cut")), panels = [], byPage = new Map(); space.append(shadow, ...cuts);
   impose(sheets).forEach((sheet, s) => sheet.forEach((o) => {
-    const p = book.pages[o.page - 1], at = placeOnPanel(o.page, paper), box = el("div", "panel"), front = el("div", "front"), blank = el("div", "blank"), shade = el("div", "shade");
+    const p = book.pages[o.page - 1], at = placeOnPanel(o.page, paper), box = el("div", "panel"), front = el("div", `front ${o.page % 2 ? "odd" : "even"}`), blank = el("div", "blank"), shade = el("div", "shade");
     front.innerHTML = `<svg viewBox="0 0 ${at.w} ${at.h}" aria-hidden="true"><g transform="translate(${at.x} ${at.y})"><g class="art">${toSvg(p.items)}</g></g></svg>`; // only numbers and colour names from the pen, never text from a recipe
     p.hits.forEach((h, i) => { const b = el("button", "choice", { type: "button", tabIndex: -1 }); b.setAttribute("aria-label", `${h.text}: turn to page ${h.page}`); Object.assign(b.style, { left: `${((at.x + h.x) / at.w) * 100}%`, top: `${((at.y + h.y) / at.h) * 100}%`, width: `${(h.w / at.w) * 100}%`, height: `${(h.h / at.h) * 100}%` }); b.onclick = () => onChoice(h, i); front.append(b); });
     const cover = el("button", "peek", { type: "button", tabIndex: -1 }); cover.innerHTML = "<span></span>"; cover.setAttribute("aria-label", "Peek at the page next to yours"); cover.onclick = () => { cover.classList.add("lifted"); onPeek(o.page); }; front.append(cover, shade); box.append(blank, front); space.append(box);
